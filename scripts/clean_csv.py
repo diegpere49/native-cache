@@ -6,4 +6,5 @@ def normalize_row(row: dict[str, str]) -> dict[str, str]:
 
 def count_missing(rows: list[dict[str, str]], key: str) -> int:
     return sum(1 for r in rows if not r.get(key))
-
+def drop_empty(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    return [r for r in rows if any(r.values())]
